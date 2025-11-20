@@ -58,4 +58,15 @@ public class Menu extends MenuComponent {
         // Retourne un itérateur pour les composants de ce menu
         return menuComponents.iterator();
     }
+
+    @Override
+    public void accept(Visitor v) {
+        v.visit(this);
+
+        Iterator<MenuComponent> iterator = menuComponents.iterator();
+        while (iterator.hasNext()) {
+            MenuComponent menuComponent = iterator.next();
+            menuComponent.accept(v);
+        }
+    }
 }
