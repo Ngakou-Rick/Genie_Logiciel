@@ -38,4 +38,6 @@ public abstract class MenuComponent {
     public Iterator<MenuComponent> createIterator() {
         throw new UnsupportedOperationException();
     }
+
+    public abstract void accept(Visitor v);
 }

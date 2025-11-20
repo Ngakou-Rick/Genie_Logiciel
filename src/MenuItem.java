@@ -50,6 +50,11 @@ public class MenuItem extends MenuComponent {
         // Retourne un itérateur "nul" qui ne fait rien
         return new NullIterator();
     }
+
+    @Override
+    public void accept(Visitor v) {
+        v.visit(this);
+    }
 }
 
 // Un itérateur qui ne fait rien, pour les feuilles
