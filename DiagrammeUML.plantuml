@@ -1,0 +1,71 @@
+@startuml
+' NOTE: Pour visualiser ce diagramme, vous pouvez utiliser un moteur de rendu PlantUML.
+' Options en ligne : http://www.plantuml.com/plantuml/
+' Ou une extension VS Code comme "PlantUML".
+
+' Style
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam packageStyle rect
+hide empty members
+
+' Patron Composite
+package "Composite Pattern" {
+  abstract class "com.compositevisitor.MenuComponent" as MenuComponent {
+    + {abstract} accept(v : Visitor)
+    --
+    + getName()
+    + getDescription()
+    ...
+    + add(component)
+    + remove(component)
+    + getChild(i)
+  }
+
+  class "com.compositevisitor.MenuItem" as MenuItem <<Leaf>> {
+    + accept(v : Visitor)
+  }
+
+  class "com.compositevisitor.Menu" as Menu <<Composite>> {
+    - children : ArrayList<MenuComponent>
+    + accept(v : Visitor)
+  }
+
+  MenuComponent <|-- MenuItem
+  MenuComponent <|-- Menu
+  Menu "1" *-- "*" MenuComponent
+}
+
+
+' Patron Visiteur
+package "Visitor Pattern" {
+  interface "com.compositevisitor.Visitor" as Visitor {
+    + {abstract} visit(m : Menu)
+    + {abstract} visit(mi : MenuItem)
+  }
+
+  class "com.compositevisitor.PrintVisitor" as PrintVisitor <<ConcreteVisitor>> {
+    + visit(m : Menu)
+    + visit(mi : MenuItem)
+  }
+
+  class "com.compositevisitor.VegetarianVisitor" as VegetarianVisitor <<ConcreteVisitor>> {
+    + visit(m : Menu)
+    + visit(mi : MenuItem)
+  }
+
+  Visitor <|.. PrintVisitor
+  Visitor <|.. VegetarianVisitor
+}
+
+' Client
+class "com.compositevisitor.Main" as Main <<Client>>
+
+' Relations entre les patrons
+MenuComponent ..> Visitor : "accept()"
+Visitor ..> Menu : "visit()"
+Visitor ..> MenuItem : "visit()"
+Main ..> MenuComponent
+Main ..> Visitor
+
+@enduml

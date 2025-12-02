@@ -1,3 +1,5 @@
+package com.compositevisitor;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -31,9 +33,7 @@ public abstract class MenuComponent {
         throw new UnsupportedOperationException();
     }
 
-    public void print() {
-        throw new UnsupportedOperationException();
-    }
+    public abstract void accept(Visitor v);
 
     public Iterator<MenuComponent> createIterator() {
         throw new UnsupportedOperationException();

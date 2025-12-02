@@ -1,3 +1,5 @@
+package com.compositevisitor;
+
 public class Main {
 
     public static void main(String args[]) {
@@ -64,13 +66,14 @@ public class Main {
                 3.69));
 
 
-        // --- Utilisation par la serveuse ---
-        Waitress waitress = new Waitress(allMenus);
+        // --- Utilisation des visiteurs ---
 
-        // Imprime tout le menu
-        waitress.printMenu();
+        System.out.println("--- IMPRESSION COMPLÈTE DU MENU ---");
+        Visitor printVisitor = new PrintVisitor();
+        allMenus.accept(printVisitor);
 
-        // Imprime seulement les plats végétariens (exercice)
-        waitress.printVegetarianMenu();
+        System.out.println("\n\n--- IMPRESSION DU MENU VÉGÉTARIEN ---");
+        Visitor vegetarianVisitor = new VegetarianVisitor();
+        allMenus.accept(vegetarianVisitor);
     }
 }
