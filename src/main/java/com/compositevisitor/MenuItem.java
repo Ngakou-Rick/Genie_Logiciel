@@ -1,3 +1,5 @@
+package com.compositevisitor;
+
 import java.util.Iterator;
 
 // La "Feuille" : un plat simple dans le menu
@@ -36,13 +38,8 @@ public class MenuItem extends MenuComponent {
     }
 
     @Override
-    public void print() {
-        System.out.print("  " + getName());
-        if (isVegetarian()) {
-            System.out.print(" (v)");
-        }
-        System.out.println(", " + getPrice());
-        System.out.println("     -- " + getDescription());
+    public void accept(Visitor v) {
+        v.visit(this);
     }
 
     @Override

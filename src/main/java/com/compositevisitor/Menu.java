@@ -1,3 +1,5 @@
+package com.compositevisitor;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -39,18 +41,8 @@ public class Menu extends MenuComponent {
     }
 
     @Override
-    public void print() {
-        // Imprime les informations du Menu
-        System.out.print("\n" + getName());
-        System.out.println(", " + getDescription());
-        System.out.println("---------------------");
-
-        // Itère sur les enfants (feuilles ou autres menus) et appelle leur méthode print() [cite: 202]
-        Iterator<MenuComponent> iterator = menuComponents.iterator();
-        while (iterator.hasNext()) {
-            MenuComponent menuComponent = iterator.next();
-            menuComponent.print();
-        }
+    public void accept(Visitor v) {
+        v.visit(this);
     }
 
     @Override
